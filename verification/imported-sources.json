@@ -6,10 +6,15 @@
         "aspect": "Hypothesis",
         "matched": "The model is a power of an abelian scheme over a henselian discrete valuation ring with residue characteristic different from seven, and the Fano schemes are smooth and projective over it.",
         "requirement": "Proper base change needs a proper morphism over a henselian base; the trace morphism needs a smooth morphism; local constancy of higher direct images needs smooth and proper."
+      },
+      {
+        "aspect": "Hypothesis",
+        "matched": "The structure maps of the Fano schemes and of R^5 are smooth and projective over the henselian discrete valuation ring, and Λ = Z/7^μ with 7 invertible on it.",
+        "requirement": "Poincaré duality (Théorème 3.2.5) needs a smooth compactifiable morphism and torsion coefficients with n invertible on the base; the trace (Théorème 2.9) needs torsion coefficients prime to the residue characteristics."
       }
     ],
-    "pinpoint": "Exposé XII, §5; Exposé XVI; Exposé XVIII, §2",
-    "used": "Proper base change, local constancy of higher direct images, and the trace (Gysin) morphism for smooth morphisms with its base change compatibility."
+    "pinpoint": "Exposé XII, §5; Exposé XVI; Exposé XVIII, Théorème 2.9 (Var 2) and Théorème 3.2.5",
+    "used": "Proper base change, local constancy of higher direct images, Poincaré duality g^!Λ = Λ(d)[2d] for the smooth structure maps (giving f^!Λ = Λ(−3)[−6] for a morphism from a relative surface to the relative fivefold), the resulting Gysin map of a proper morphism, and base change compatibility of the trace morphisms from which it is built."
   },
   "cycleclass": {
     "citation": "SGA4half",
@@ -21,7 +26,7 @@
       }
     ],
     "pinpoint": "Cycle, §2",
-    "used": "The cycle class of a proper pushforward of the fundamental class of a smooth variety is the Gysin image of 1."
+    "used": "Compatibility of the cycle class with proper pushforward: on each fibre the Gysin image f_*(1) is the cycle class of the proper pushforward of the fundamental class, and the cycle class commutes with correspondences."
   },
   "detector": {
     "citation": "RuddSelmer",
@@ -32,8 +37,8 @@
         "requirement": "Keep the same Frobenius graph, edge ordering, normalized root scale and reciprocal half trace."
       }
     ],
-    "pinpoint": "Theorem 3.2(1)–(3) (part (3) proved in §3.2, Steps 1–6, Lemmas 3.4–3.5, using the computer-assisted Lemma 3.3), Lemmas 2.2, 3.7–3.8, Propositions 3.9 and 4.1(1), Tables 2–3, at p=23",
-    "used": "Only the nonvanishing of loc_23 cl(B): the geometric graph detector on B is the order-seven point (0,6)."
+    "pinpoint": "Theorem 3.2(1)–(3) (part (3) proved in §3.2, Steps 1–6, Lemmas 3.4–3.5, using the computer-assisted Lemma 3.3), Lemmas 2.1, 2.2, 3.7–3.8, Propositions 3.9 and 4.1(1), Tables 2–3, at p=23",
+    "used": "Only the nonvanishing of loc_23 cl(B): the geometric graph detector on B is the order-seven point (0,6). Corroboration recorded in the text: the raw rows satisfy the relation r1+3r2+3r3+3r4 = 0 of Lemma 3.8, and Lambda_23(cl A) = O; the agreement of the two markings is a consistency check from Lemma 2.1, not independent evidence."
   },
   "fano": {
     "citation": "AltmanKleiman",
@@ -46,18 +51,6 @@
     ],
     "pinpoint": "(1.4), (1.12), (1.16)(i), (4.2)",
     "used": "Smoothness and geometric connectedness of Fano surfaces of smooth cubics."
-  },
-  "fricke": {
-    "citation": "RuddFamily",
-    "conventions": [
-      {
-        "aspect": "Parameter",
-        "matched": "The sibling count evaluates the coefficients of R_t itself.",
-        "requirement": "The direct trace has target R_t, before any reciprocal transport."
-      }
-    ],
-    "pinpoint": "§2 and the section on the Fricke involution",
-    "used": "Direct marking trace and the Fricke coordinate t ↦ 729/t."
   },
   "geometry": {
     "citation": "RuddSelmer",
@@ -84,16 +77,21 @@
     "used": "Curve correspondences cannot reach the irreducible symmetric-fifth Hodge structure; specialization of a relation from C."
   },
   "local": {
-    "citation": "RuddFamily",
+    "citation": "RuddSelmer",
     "conventions": [
       {
         "aspect": "Tate twist",
-        "matched": "The local lemma uses exactly that self-dual-up-to-twist representation.",
-        "requirement": "Use the covariant T_7 and twist by −2."
+        "matched": "T_R = Sym^5 T_7(R)(-2) with the covariant Tate module, as in Section 2.",
+        "requirement": "Covariant T_7 and the twist (-2), so that V'^vee(1) is isomorphic to V' through the Weil pairing."
+      },
+      {
+        "aspect": "Domain",
+        "matched": "The lemma reproves the statement over finite extensions of Q_p, for twists by a quadratic character, which become trivial over a finite extension.",
+        "requirement": "The cited statement is over Q_p for a curve over Q and untwisted coefficients."
       }
     ],
-    "pinpoint": "Away-from-seven local conditions, lemma at good places",
-    "used": "Weight, local duality and Euler characteristic for the good-reduction local lattice; the proof is repeated for finite extensions."
+    "pinpoint": "Proposition 4.1(1) and its proof",
+    "used": "The argument of that proof (passage to a finite extension with good or split multiplicative reduction, weights, local duality and the Euler characteristic), repeated for finite extensions of Q_p and for twists by a quadratic character; the good-reduction lattice statements follow from the long exact sequence."
   },
   "neron": {
     "citation": "BLR",
@@ -107,6 +105,74 @@
     "pinpoint": "§1.2, Proposition 8",
     "used": "An abelian scheme over the discrete valuation ring is the Néron model of its generic fibre."
   },
+  "niziol": {
+    "citation": "Niziol",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "X is the fifth power of the smooth model of E over the ring of integers of F_{n,𝔴}, 𝔴 over 7; E has good reduction at 7 and F_{n,𝔴} may be ramified over Q_7.",
+        "requirement": "V is a complete discrete valuation ring with fraction field of characteristic 0 and perfect residue field of characteristic p; X is smooth and projective over V. No condition on ramification."
+      },
+      {
+        "aspect": "Domain",
+        "matched": "beta_n has Z_(7) coefficients and is tensored with Q; i=3 and the target is H^1(F_{n,𝔴}, H^5(Ebar^5, Q_7(3))). A cycle on the generic fibre is the restriction of its closure.",
+        "requirement": "Rational homologically trivial cycles, mapped to H^1(G_K, H^{2i-1}_et(X_Kbar, Q_p(i)))."
+      },
+      {
+        "aspect": "Normalization",
+        "matched": "The same definition is used, and H^1_f is functorial for the Galois-equivariant projection Pi onto V_E and descends along the quadratic extension F_{n,𝔴}/K_{n,v} by inflation-restriction.",
+        "requirement": "H^1_f is the kernel of H^1(G_K,V) -> H^1(G_K, V tensor B_cris), as in Bloch-Kato."
+      }
+    ],
+    "pinpoint": "Theorem 3.2; standing hypotheses of §1",
+    "used": "For a smooth projective scheme over a complete discrete valuation ring of mixed characteristic (0,7) with perfect residue field, the 7-adic cycle class of a homologically trivial cycle with rational coefficients on the generic fibre lies in the Bloch-Kato subgroup H^1_f."
+  },
+  "nos": {
+    "citation": "SerreTate",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "The 7-adic Tate module is used over finite extensions of Q_23.",
+        "requirement": "The Tate module is taken at a prime different from the residue characteristic."
+      },
+      {
+        "aspect": "Framing",
+        "matched": "Each curve has an integral Weierstrass model with nonsingular reduction, or is isogenous over the local field to a curve with good reduction, which has good reduction by the same criterion.",
+        "requirement": "Good reduction means that the Néron model is an abelian scheme."
+      }
+    ],
+    "pinpoint": "Theorem 1",
+    "used": "An elliptic curve with good reduction over a finite extension of Q_23 has unramified 7-adic Tate module; hence a quadratic character relating two such curves is unramified and is determined by their Frobenius traces when these are nonzero."
+  },
+  "pair": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Coefficients",
+        "matched": "Corollary cor:plane uses exactly that the Abel–Jacobi map is injective on QA + QB.",
+        "requirement": "Proposition 5.3 is stated for rational linear combinations modulo algebraic equivalence over Q-bar and C; its proof shows a cl(A) + b cl(B) ≠ 0 in H^1(L, V) for (a,b) ≠ 0."
+      },
+      {
+        "aspect": "Framing",
+        "matched": "Same curve, lattice and projector Pi as in this paper.",
+        "requirement": "The lattice T = Sym^5 T_7(E)(-2) for the curve E = 176c2 itself."
+      }
+    ],
+    "pinpoint": "Definition 2.10, Proposition 2.11, Proposition 3.9, Corollary 3.10 and the proof of Proposition 5.3",
+    "used": "The second Fano cycle A over Q with Pi A = A, and the independence of the rational Abel–Jacobi classes of A and B in H^1(Q, V_E) shown in the proof of Proposition 5.3 (from Corollary 3.10, which uses the detector rows at 23, 97 and 653)."
+  },
+  "seesaw": {
+    "citation": "Mumford",
+    "conventions": [
+      {
+        "aspect": "Hypothesis",
+        "matched": "Both factors are the elliptic curve R over the algebraic closure of Q.",
+        "requirement": "One factor is a complete variety, and the varieties are over an algebraically closed field."
+      }
+    ],
+    "pinpoint": "The seesaw theorem, cited by name without a section number",
+    "used": "A line bundle on R × R that is trivial on every fibre R × {x} and on {O} × R is trivial; applied to the divisor Γ_[−1] + Δ − 2(O × R) − 2(R × O)."
+  },
   "smoothness": {
     "citation": "RuddSelmer",
     "conventions": [
@@ -114,9 +180,14 @@
         "aspect": "Residue",
         "matched": "The returning prime has completion Q_23 and t reduces to 9.",
         "requirement": "Both direct markings must have residues 3 and −3."
+      },
+      {
+        "aspect": "Normalization",
+        "matched": "The incidence open of this paper adds exactly the condition L_z ≠ 0 at both points, the companion's normalization, and the variable w of the companion is z here.",
+        "requirement": "The incidence recipe is evaluated on lines missing the base line whose projection meets Q_0 in two distinct points, normalized by L_w = 1 (L_z here)."
       }
     ],
     "pinpoint": "Lemma 3.7 at 23, proof of Theorem 3.2, Steps 1 and 7",
-    "used": "Smooth reductions, nonempty incidence opens and the specialization identity."
+    "used": "Smoothness of the reduced cubics at s = ±3 over F_23 and nonemptiness of the incidence open (normalized by L_z = 1) on the reduced Fano surfaces; nonsingularity of D_s and R_9 is instead deduced from Lemma lem:incidence."
   }
 }
