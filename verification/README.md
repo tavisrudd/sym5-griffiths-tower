@@ -87,6 +87,12 @@ detector linear algebra, transport), giving Λ₂₃(cl B) = (0,6). The default
 replay verifies its checksums; `--detector` reruns it. Its README states what it
 certifies and what it does not.
 
+The simultaneous integral statement also uses the two rows on A,B in
+Proposition 3.9 of the cited Selmer paper, v0.6.0. In its bases they
+are (0,1) at 23 and (3,0) at 97. Their determinant is 4 modulo seven.
+The row at 97 is an imported computer-assisted result. This package
+does not recompute it.
+
 The trust boundary comprises Python integer and rational arithmetic, these
 public programs, and the manuscript's mathematical deductions from their finite
 outputs. No Lean proof or numerical approximation is claimed. `SHA256SUMS`

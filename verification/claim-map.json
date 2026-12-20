@@ -40,12 +40,14 @@
     "declarations": [],
     "evidence": [],
     "imports": [
-      "pair"
+      "pair",
+      "pairrows"
     ],
     "kind": "corollary",
-    "statement_sha256": "72b5d1ff05e579f2e8b31564d8d2d01832df57ddbe5e5ac62e9a6e728dd93144",
+    "statement_sha256": "a4a6a52dde20c424944e9cc5ce6d53b7fa9183f76c874c9e6cf1c663972d79d1",
     "uses": [
-      "thm:tower"
+      "thm:tower",
+      "lem:torsion-free"
     ]
   },
   "cor:shapiro": {
@@ -338,6 +340,32 @@
       "lem:transitive"
     ]
   },
+  "thm:integral-orbits": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "detector23"
+    ],
+    "imports": [
+      "geometry",
+      "detector",
+      "pair",
+      "pairrows",
+      "niziol"
+    ],
+    "kind": "theorem",
+    "statement_sha256": "e4023a2b7404c0b7814935618005a257199880fc1b6ce97ec688e9ba70282bb4",
+    "uses": [
+      "prop:level",
+      "lem:regular",
+      "lem:separation",
+      "lem:return",
+      "lem:transport",
+      "lem:torsion-free",
+      "lem:local-h1",
+      "prop:selmer"
+    ]
+  },
   "thm:tower": {
     "coverage": "absent",
     "declarations": [],
@@ -352,7 +380,7 @@
       "detector"
     ],
     "kind": "theorem",
-    "statement_sha256": "9069e1e72ab52838169a37f662546db9634c0d2ec638e4546a89fa3a36cc2791",
+    "statement_sha256": "8f8f1f405a51aed8308bb33c441d80148dd93fb306f2f158d98949a2763e086e",
     "uses": [
       "lem:regular",
       "lem:sign",

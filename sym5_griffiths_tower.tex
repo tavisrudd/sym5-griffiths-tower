@@ -30,32 +30,25 @@
 The symmetric-fifth Griffiths group of an elliptic curve \(E\) is the
 summand of the rational Griffiths group of \(E^5\) cut out by the
 symmetric fifth power of \(H^1(E)\). For the non-CM curve
-\(E=176\mathrm{c}2\) over \(\overline{\Q}\) we prove, under one
-hypothesis, that this group contains a subrepresentation of
-\(\operatorname{Gal}(\overline{\Q}/\Q)\) isomorphic to
-\(\Q\oplus\bigoplus_{j\ge1}U_{3j}\), which injects into the corresponding
-group over \(\C\); in particular both are infinite-dimensional. The
-hypothesis is that the starting cycle of the construction has a nonzero
-\(7\)-adic Abel--Jacobi localization at \(23\). A companion paper proves
-it with computer assistance, by exact computations with cubic threefolds
-and their lines over \(\F_{23}\), and the verification package of this
-paper recomputes those finite computations by an independent
-implementation. Here, for \(n\) divisible by three, \(U_n\) is induced
-from a quadratic character of a number field of degree \(3^n\), and it
-is absolutely irreducible of dimension \(3^n\). The copy of \(U_n\) is
-spanned by the conjugates of one codimension-three cycle, a Fano-surface
-cycle carried along a tower of \(3\)-isogenies to depth \(n\), and the
-quadratic extension cut out by the character is the field of definition
-of its Griffiths class. The conjugates are separated by a power of a
-Frobenius element at \(23\) that fixes every path of the tower but takes
-opposite signs on the quadratic characters of two sibling paths; this
-structure holds without the hypothesis for every tower class that is
-nonzero. Correspondences from \(E^m\) with \(m\le4\) carry homologically
-trivial cycles to classes with zero Abel--Jacobi image in this summand,
-so the subrepresentation meets the images of such cycles only in zero.
-Each class also gives a nonzero element of the Bloch--Kato Selmer group
-of the symmetric fifth power of a quadratic twist of \(E\) over a number
-field of degree \(3^n\).
+\(E=176\mathrm{c}2\) over \(\overline{\Q}\) we prove that this group
+contains a subrepresentation of \(\operatorname{Gal}(\overline{\Q}/\Q)\)
+isomorphic to \(\Q^2\oplus\bigoplus_{j\ge1}U_{3j}\) that injects into
+the corresponding group over \(\C\). For each positive multiple \(n\)
+of three, \(U_n\) is an absolutely irreducible representation of
+dimension \(3^n\) induced from a quadratic character. Its generators
+are conjugates of a Fano cycle carried along a tower of \(3\)-isogenies.
+The character cuts out the field of definition of the Griffiths class
+over the field of its path.
+
+For any finite set of these depths, the Abel--Jacobi classes of the
+path cycles and the two rational cycles span a Galois-stable direct
+summand of the integral \(7\)-adic Bloch--Kato Selmer group over the
+compositum of the tower splitting fields. Their reductions modulo
+seven remain independent after localization at all places above
+\(23\) and \(97\) together. A power of Frobenius at \(23\) gives
+two sibling paths opposite signs. The proof uses computer-assisted
+calculations in a companion paper. We independently recompute the
+detector at \(23\) and import the row at \(97\).
 \end{abstract}
 
 \section{Cycles on one elliptic fivefold}
@@ -98,13 +91,15 @@ finite extension is injective on these groups, since its kernel is a
 union over all number fields \(L\subset\overline\Q\), on which \(G_\Q\) acts
 by conjugation. By Lemma~\ref{lem:griffiths} the classes define a
 \(G_\Q\)-equivariant linear map
-\(\AJ:\Pi\Griff^3(E^5_{\overline\Q})_\Q\to\mathcal H\). The main theorem
-is stated under the hypothesis
+\(\AJ:\Pi\Griff^3(E^5_{\overline\Q})_\Q\to\mathcal H\). The local input to
+the main theorem is
 \begin{equation}\label{eq:hypothesis}
- \operatorname{loc}_{23}\cl(B)\ne0\quad\text{in }H^1(\Q_{23},T_E),
+ \operatorname{loc}_{23}\cl(B)\ne0\quad\text{in }H^1(\Q_{23},T_E).
 \end{equation}
-which is established in~\cite{RuddSelmer}, as explained after the
-theorem.
+The companion paper proves this by computing the detector value
+\(\Lambda_{23}(\cl B)=(0,6)\)~\cite[Proposition~3.9]{RuddSelmer}.
+We separate its role in the proof because the representations
+can be constructed before one knows that the cycles are nonzero.
 
 \begin{theorem}\label{thm:tower}\coverage{absent}\uses{lem:regular,lem:sign,lem:separation,lem:amplification,lem:return,lem:local-h1,lem:torsion-free,lem:griffiths,lem:transport}\imports{geometry,detector}\evidence{crater,level,transport,detector23}
 For every positive multiple \(n\) of three there are number fields
@@ -115,8 +110,7 @@ solvable Galois closure, and a homologically trivial cycle
 \(\varepsilon_n:G_{K_n}\to\{\pm1\}\) be the character with kernel
 \(G_{F_n}\). Then \(U_n=\operatorname{Ind}_{G_{K_n}}^{G_\Q}\varepsilon_n\)
 is an absolutely irreducible rational representation of dimension
-\(3^n\). If the hypothesis~\eqref{eq:hypothesis} holds, then the
-following hold.
+\(3^n\). The following assertions hold.
 \begin{enumerate}
 \item The \(\Q\)-span of the \(G_\Q\)-conjugates of \(\beta_n\) in
   \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\) is isomorphic to \(U_n\). The
@@ -139,15 +133,10 @@ following hold.
 \end{enumerate}
 \end{theorem}
 
-The hypothesis~\eqref{eq:hypothesis} holds: it is the nonvanishing of the
-value \(\Lambda_{23}(\cl B)=(0,6)\) of a detector at \(23\), established
-in~\cite[Proposition~3.9]{RuddSelmer} by a computer-assisted proof and
-recalled in~\eqref{eq:B-detector-input}. Apart from this value,
-Theorem~\ref{thm:tower} uses from~\cite{RuddSelmer} the construction of
-the Fano cycles and one further computer-assisted result, on which the
-value also rests: the reduced cubics at the two markings of \(w\)
-modulo \(23\) are smooth, and their Fano surfaces meet the incidence
-open \cite[Lemma~3.7]{RuddSelmer}. Everything else is proved here. Without the hypothesis the proof still gives the
+The computer-assisted proof of~\eqref{eq:hypothesis} uses the
+smoothness and incidence calculation at the two markings of \(w\)
+modulo \(23\)~\cite[Lemma~3.7]{RuddSelmer}. The same calculation
+enters our specialization argument. Without this input the proof still gives the
 fields, the cycles, the irreducibility of \(U_n\) and the distinctness of
 the transport characters. It also shows that if the Griffiths class of
 \(\beta_n\) is nonzero, its conjugates span a copy of \(U_n\) and its field
@@ -175,6 +164,17 @@ as an explicit induced Galois module, and the exact field of definition
 of each class (Theorem~\ref{thm:tower}(2)). With the second Fano cycle
 \(A\) of~\cite{RuddSelmer} the line \(\Q B\) extends to a plane
 (Corollary~\ref{cor:plane}).
+
+How much of this independence survives reduction modulo seven?
+Theorem~\ref{thm:integral-orbits} answers this for the Abel--Jacobi
+classes. Already at depth three the \(27\) paths and \(A,B\) give
+a direct summand of rank \(29\) over the tower splitting field.
+At every finite collection of depths, localization above \(23\)
+detects all the path directions together with \(B\). The row at
+\(97\) separates the remaining rational direction. Two features
+make this possible. The transport isogenies have degree prime to
+seven, and the different signs on sibling paths stay distinct
+modulo seven.
 
 The cycle \(\beta_n\) is the Fano-surface cycle of the depth-\(n\) curve in
 a tower of \(3\)-isogenies, carried back to \(E\) by an isogeny. That
@@ -214,13 +214,14 @@ three; the separation of characters also holds at depths congruent to
 \paragraph{Dependencies.}
 Table~\ref{tab:dependencies} separates what is proved here from what is
 imported. From~\cite{RuddSelmer} the paper imports proved statements
-about the construction of the cycles and two computer-assisted inputs:
+about the construction of the cycles. For Theorem~\ref{thm:tower}
+the two computer-assisted inputs are
 the value~\eqref{eq:B-detector-input}, which gives the
-hypothesis~\eqref{eq:hypothesis}, and the smoothness of the reduced
+local input~\eqref{eq:hypothesis}, and the smoothness of the reduced
 cubics and nonemptiness of the incidence open at the markings of \(w\)
 modulo \(23\) \cite[Lemma~3.7]{RuddSelmer}, which Lemma~\ref{lem:return}
-uses. Everything else is proved here, cited from the classical
-literature, or computed by the verification package of this paper.
+uses. For Theorem~\ref{thm:integral-orbits} we use both rows
+at \(23\) and \(97\) from \cite[Proposition~3.9]{RuddSelmer}.
 Propositions~\ref{prop:level} and~\ref{prop:twist-product},
 Lemmas~\ref{lem:regular}, \ref{lem:sign}, \ref{lem:separation}
 and~\ref{lem:amplification}, and Corollary~\ref{cor:multiquadratic} do
@@ -247,8 +248,8 @@ satisfy the linear relation that \cite[Lemma 3.8]{RuddSelmer} predicts
 for \(p\equiv2\pmod7\), and the same computation gives
 \(\Lambda_{23}(\cl A)=O\) on the second Fano cycle \(A\)
 \cite[Proposition~3.9]{RuddSelmer}, so it does not return nonzero values
-indiscriminately. Only the nonvanishing of
-\(\operatorname{loc}_{23}\cl(B)\) is used, so unit scalings and sign
+indiscriminately. Theorem~\ref{thm:tower} uses only the nonvanishing of
+\(\operatorname{loc}_{23}\cl(B)\), so unit scalings and sign
 conventions do not matter; the shape of the detector vector does. For
 the same reason nonvanishing alone is weak evidence: the value lies in a
 group of order seven, and an error elsewhere in the computation would
@@ -293,6 +294,9 @@ Detector rows at \(23\), hence
  & \cite[Lemma~3.8, Prop.~3.9]{RuddSelmer}
  & exact enumeration there; recomputed independently here; final
    arithmetic displayed here\\
+Detector row at \(97\) on \(A,B\)
+ & \cite[Prop.~3.9]{RuddSelmer}
+ & imported for the integral result\\
 Image \(\mathrm{GL}_2(\F_7)\) of \(G_\Q\) on \(E[7]\)
  & Lemma~\ref{lem:residual-image}
  & proved here\\
@@ -306,7 +310,7 @@ structure, corollaries
  & proved here from cited classical results\\
 \bottomrule
 \end{tabular}
-\caption{Dependencies of Theorem~\ref{thm:tower}.}
+\caption{Dependencies of Theorems~\ref{thm:tower} and~\ref{thm:integral-orbits}.}
 \label{tab:dependencies}
 \end{table}
 
@@ -407,8 +411,9 @@ open dense subset of the moduli space of curves of each genus
 positive-dimensional part of the torsion locus of the Ceresa normal
 function is not Zariski dense~\cite{KerrTayou}. Results on torsion in
 Griffiths groups and on Chow groups modulo \(n\), including work of
-Totaro, are surveyed in~\cite[\S1.3]{ShnidmanSweeting}; this paper
-concerns rational coefficients only.
+Totaro, are surveyed in~\cite[\S1.3]{ShnidmanSweeting}; we use rational coefficients
+for Griffiths groups and reduce the integral Abel--Jacobi classes
+in Galois cohomology.
 
 Shnidman and Sweeting relate the modified diagonal cycle to a tropical
 invariant at primes of semistable reduction~\cite{ShnidmanSweeting} and

@@ -99,7 +99,7 @@ solvable Galois closures and \(G_\Q\) acts on the conjugates of
 \(\beta_n\) and of its class through \(G\).
 
 \emph{The representation \(U_n\).} This step does not use the
-hypothesis~\eqref{eq:hypothesis}. By Lemma~\ref{lem:separation},
+local input~\eqref{eq:hypothesis}. By Lemma~\ref{lem:separation},
 \(\varepsilon_n^{\sigma}\ne\varepsilon_n\) on \(N\). In particular
 \(\varepsilon_n\) is nontrivial, so \([F_n:K_n]=2\). Apply
 Lemma~\ref{lem:amplification}, with \(p=3\), \(m=n\) and \(k=\Q\), to
@@ -111,7 +111,7 @@ inflation to \(G_\Q\) is \(U_n\).
 
 \emph{Nonvanishing.} The parameter \(t_n\) is a unit at \(P_n\) with
 residue \(9\), and \((K_n)_{P_n}=\Q_{23}\). Lemma~\ref{lem:return} and the
-hypothesis~\eqref{eq:hypothesis} give
+local input~\eqref{eq:hypothesis} give
 \(\operatorname{loc}_{P_n}\cl(X_{t_n})\ne0\). Let \(\mathfrak P\) be a
 prime of \(L_n\) over \(P_n\). Restriction to \((L_n)_{\mathfrak P}\) is
 injective on the local group by Lemma~\ref{lem:local-h1}, and \(\psi_n\)
@@ -151,7 +151,7 @@ the class \(y\). Finally \(g=\tau^ah\) carries the line \(\Q\beta_n\) to
 \(h\in H\) preserves it; so the stabilizer of the line is \(G_{K_n}\).
 This proves part~(2).
 
-\emph{The direct sum.} The hypothesis~\eqref{eq:hypothesis} and
+\emph{The direct sum.} The local input~\eqref{eq:hypothesis} and
 Lemma~\ref{lem:torsion-free} over \(\Q\) give \(\AJ(B)\ne0\). So \(\Q B\) is a copy of the trivial
 representation. The spans of part~(1) for \(n=3,6,\ldots\) and \(\Q B\)
 are irreducible \(G_\Q\)-modules of pairwise distinct dimensions, hence
@@ -204,14 +204,15 @@ injective.
 \end{proof}
 
 The line \(\Q B\) can be enlarged to a plane by the second Fano cycle
-\(A\) of~\cite[Definition 2.10]{RuddSelmer}, which is defined over \(\Q\)
-with \(\Pi A=A\) \cite[Proposition 2.11]{RuddSelmer}. This uses more of
-the companion than Theorem~\ref{thm:tower}: its independence argument
-rests on the detector values at \(23\), \(97\) and \(653\)
-\cite[Proposition 3.9 and Corollary 3.10]{RuddSelmer}.
+\(A\) of~\cite[Definition 2.10]{RuddSelmer}. Like \(B\), it is defined
+over \(\Q\) with coefficients in \(\Z_{(7)}\), satisfies \(\Pi A=A\)
+and has class in \(H^1(\Q,T_E)\) \cite[Proposition 2.11]{RuddSelmer}.
+The companion gives detector values for this pair at \(23\), \(97\)
+and \(653\) \cite[Proposition 3.9 and Corollary 3.10]{RuddSelmer}.
+We will use the first two primes in Theorem~\ref{thm:integral-orbits}.
 
-\begin{corollary}\label{cor:plane}\coverage{absent}\uses{thm:tower}\imports{pair}
-Assume~\eqref{eq:hypothesis}. The plane \(\Q A+\Q B\) and the spans of
+\begin{corollary}\label{cor:plane}\coverage{absent}\uses{thm:tower,lem:torsion-free}\imports{pair,pairrows}
+The plane \(\Q A+\Q B\) and the spans of
 Theorem~\ref{thm:tower}(1) for \(n=3,6,\ldots\) form a direct sum in
 \(\Pi\Griff^3(E^5_{\overline\Q})_\Q\). Thus there is a
 \(G_\Q\)-equivariant linear injection
@@ -221,10 +222,16 @@ Theorem~\ref{thm:tower}(1) for \(n=3,6,\ldots\) form a direct sum in
 injective on the \(\Q_7\)-span of its image.
 \end{corollary}
 \begin{proof}
-The proof of~\cite[Proposition 5.3]{RuddSelmer} shows that no nonzero
-rational combination of \(\cl(A)\) and \(\cl(B)\) vanishes in
-\(H^1(\Q,V_E)\); so \(\AJ\) is injective on \(\Q A+\Q B\), which has
-dimension two and on which \(G_\Q\) acts trivially. Each \(U_{3j}\) is
+In the column order \(A,B\), the detector rows at \(23\) and \(97\)
+are \((0,1)\) and \((3,0)\) modulo seven
+\cite[Proposition~3.9]{RuddSelmer}. A nontrivial \(\Q_7\)-relation
+between the two Abel--Jacobi classes could be scaled to have
+coefficients in \(\Z_7\), at least one a unit. By
+Lemma~\ref{lem:torsion-free} it would hold in \(H^1(\Q,T_E)\).
+Applying the two detectors would force both coefficients to vanish
+modulo seven. Thus the classes are independent over \(\Q_7\),
+and \(\Q A+\Q B\) is a plane with trivial Galois action.
+Each \(U_{3j}\) is
 irreducible of dimension greater than one, so it has no nonzero
 \(G_\Q\)-fixed vector, and neither has a finite direct sum of such spans.
 Hence \(\Q A+\Q B\) meets the direct sum of the spans in zero, and the
@@ -473,6 +480,184 @@ so the prediction concerns its expected continuation. We prove nothing
 about the \(L\)-function.
 \end{remark}
 
+\subsection{Integral classes at finite levels}\label{subsec:integral-orbits}
+
+A nonzero integral class could be divisible by seven. The detector
+at \(23\) rules this out for \(B\), and the return to the same special
+fibre does so for a marked class at each depth divisible by three.
+To detect all their conjugates together we use every place above
+\(23\). A second detector at \(97\) adds the other rational class.
+
+Write \(T=T_E=\Sym^5 T_7(E)(-2)\) and \(W=T/7T\). For a number field
+\(J\), let \(S(J)\) be the inverse image of \(H^1_f(J,V_E)\) in
+\(H^1(J,T)\). Let \(I\) be a finite nonempty set of positive multiples
+of three, \(L\) the compositum of the \(L_n\) for \(n\in I\), and
+\(G=\operatorname{Gal}(L/\Q)\). Put
+\[
+ D_n=\operatorname{Ind}_{\operatorname{Gal}(L/K_n)}^G
+               \Z_7(\varepsilon_n).
+\]
+This is the signed permutation lattice on the \(3^n\) paths, with
+the inducing character pulled back from \(\operatorname{Gal}(F_n/K_n)\).
+Use the identity coset for the marked path.
+
+\begin{theorem}[Integral orbits]\label{thm:integral-orbits}\coverage{absent}\uses{prop:level,lem:regular,lem:separation,lem:return,lem:transport,lem:torsion-free,lem:local-h1,prop:selmer}\imports{geometry,detector,pair,pairrows,niziol}\evidence{detector23}
+The cycle classes give a split injection of \(\Z_7[G]\)-modules
+\[
+ \Z_7 B\oplus\Z_7 A\oplus\bigoplus_{n\in I}D_n
+   \longrightarrow S(L)
+\]
+with image saturated in \(H^1(L,T)\). The first two symbols are
+free generators with trivial action. The marked vector of \(D_n\)
+maps to the restriction of \(\cl(\beta_n)\).
+
+After reduction modulo seven, the composite with localization in
+\(\prod_{v\mid 23\cdot97}H^1(L_v,W)\) is injective. With \(A\)
+omitted, the places over \(23\) suffice. Each \(D_n/7D_n\) is
+absolutely irreducible. The stabilizers in \(G\) of the marked
+residual class in \(H^1(L,W)\) and of its line have fixed fields
+\(F_n\) and \(K_n\), respectively.
+\end{theorem}
+
+For \(I=\{3\}\) this gives \(29\) independent directions modulo
+seven, two rational and \(27\) from the orbit. The splitting is in
+Selmer cohomology. It gives a lower bound on rank and makes no
+assertion about saturation in a Griffiths group.
+
+\begin{proof}
+\emph{The class map.}
+Each \(L_n\) is built from a \(3\)-power division field with
+modulo-three image of order \(12\) (Proposition~\ref{prop:level}), higher kernels of \(3\)-power
+order, and a final elementary abelian \(2\)-extension. Restriction
+embeds \(G\) into the product of the corresponding Galois groups.
+Thus \(G\) is solvable and \(7\nmid |G|\).
+
+For \(g\in G_{K_n}\) we have \(g\psi_n=\psi_n\circ[\varepsilon_n(g)]\).
+By Lemma~\ref{lem:transport} the induced action on the class of
+\(\beta_n\) therefore has sign \(\varepsilon_n(g)^5=\varepsilon_n(g)\)
+already on the lattice. This defines the map from \(D_n\) by
+induction. The transport on Tate modules is invertible at seven.
+On symmetric fifth powers its inverse is the map of the dual
+isogeny divided by \((3^n)^5\). The cycle uses full proper
+pushforward, and the denominators \(120\) and \(2\) in the projector
+and half trace are units.
+
+All the resulting classes belong to \(S(L)\) by the local argument
+of Proposition~\ref{prop:selmer}. Away from seven the rational local
+group vanishes by Lemma~\ref{lem:local-h1} at finite places and by
+the order of the Galois group at infinity. Above seven the cycles
+extend by closure on the smooth projective model of \(E^5\), so
+\cite[Theorem 3.2]{Niziol} gives the crystalline condition.
+
+\emph{One residual class per depth.}
+By \eqref{eq:B-detector-input} and the factorization after
+\eqref{eq:detector-statement}, \(B\) has nonzero residual
+localization at \(23\). For \(n\in I\), the completion at \(P_n\)
+is \(\Q_{23}\) and \(t_n\) reduces to \(9\).
+Lemma~\ref{lem:return} identifies the integral localization of
+\(\cl(X_{t_n})\) with the inflation of the very same class
+\(\cl(\bar X_9)\) as for \(X_w\). The isomorphism \(\kappa\)
+takes the latter localization to that of \(B\). Thus reduction
+modulo seven gives a nonzero class for \(X_{t_n}\).
+Restriction to a place of \(L\) over \(P_n\) preserves it, since
+corestriction after restriction multiplies by the local degree,
+a unit at seven. The integral transport just proved gives the
+desired nonzero localization of \(\cl(\beta_n)\).
+
+\emph{All paths together.}
+Work first over \(L_n\). The coordinate lines of \(D_n/7D_n\)
+afford distinct characters of \(N_n=\operatorname{Gal}(L_n/M_n)\).
+Indeed the cyclic group of order \(3^n\) in Lemma~\ref{lem:regular}
+acts transitively on the coordinates. Any nontrivial stabilizer of
+the first character in that group would contain the subgroup of
+order three, contrary to Lemma~\ref{lem:separation}. The signs
+remain distinct over \(\F_7\). Over every extension of \(\F_7\)
+the idempotents
+\[
+ \frac{1}{|N_n|}\sum_{g\in N_n}\chi(g)g
+\]
+for these sign characters isolate the individual coordinates.
+Transitivity proves absolute irreducibility, which persists under
+inflation to \(G\).
+
+Localization at all places above \(23\) is \(G\)-equivariant.
+It is nonzero on each of these simple modules and on the line of
+\(B\). Their dimensions are distinct, so the images sum directly.
+For the two rational directions use the rows of
+\cite[Proposition 3.9]{RuddSelmer}. In the order \(A,B\), taking
+logarithms to the respective bases \((0,6)\) at \(23\) and
+\((10,15)\) at \(97\) gives
+\[
+ \begin{pmatrix}0&1\\3&0\end{pmatrix}
+ \quad\text{over }\F_7.
+\]
+Thus the point \((0,6)\) in \eqref{eq:B-detector-input}
+gives the entry \(1\) in the first row. The row at \(97\) is a
+separate computational input from the companion. The determinant
+is nonzero, and restriction again preserves the nonzero local
+classes. Their two-dimensional trivial image meets the sum of the
+nontrivial simples in zero. This proves simultaneous detection.
+In the signed basis, fixing the marked line means preserving the
+path, and fixing its vector further requires positive sign. The
+two fixed fields are therefore \(K_n\) for the line and \(F_n\)
+for the vector.
+
+\emph{Lifting and splitting.}
+By Lemma~\ref{lem:torsion-free}, \(H^1(L,T)\) is torsion-free.
+Its quotient modulo seven injects into \(H^1(L,W)\) by the
+coefficient sequence. If the image of a source vector is seven
+times a class, the vector is divisible by seven by residual
+detection. Cancelling seven puts that class in the image.
+This proves saturation. Applying the same argument repeatedly
+to a vector in the kernel proves injectivity since the source
+is finite free.
+
+We give the finiteness argument for the splitting. At good places
+away from seven an integral class in \(S(L)\) restricts trivially
+to inertia. Indeed its rational restriction vanishes and continuous
+homomorphisms from inertia to \(T\) inject into those to \(V_E\).
+Thus \(S(L)\) lies in the cohomology unramified outside the places
+over \(2,7,11\) and infinity. For this restricted Galois group,
+\(H^1\) with coefficients \(T/7^aT\) is finite for every \(a\):
+a cocycle and the finite action give a homomorphism to their
+finite semidirect product, and Hermite--Minkowski gives finitely
+many possible fixed fields of the kernels. Integral \(H^1\) is
+the inverse limit, since the finite invariant groups satisfy the
+Mittag--Leffler condition. This compact module has finite reduction
+modulo seven by the coefficient sequence, so topological Nakayama
+gives finite generation. Hence \(S(L)\) is finite free.
+The saturated image splits over \(\Z_7\) by elementary divisors.
+Averaging a retraction over \(G\) gives an equivariant one.
+\end{proof}
+
+\paragraph{Descent and further extensions.}
+For \(\Q\subseteq J\subseteq L\) restriction identifies \(S(J)\)
+with \(S(L)^{\operatorname{Gal}(L/J)}\). The inverse on invariants
+is corestriction divided by \([L:J]\). The rational local conditions
+descend as well, since restriction to each completion is injective
+on rational cohomology by corestriction, also after tensoring with
+\(B_{\mathrm{cris}}\) at seven. Thus taking invariants descends the
+splitting to every intermediate field.
+
+For \(L=L_n\), only the marked coordinate of \(D_n\) survives
+over \(F_n\). Indeed every other sign character of \(N_n\) in the
+orbit is nontrivial on the kernel of the first, since the characters
+are distinct and nontrivial of order two. The surviving coordinate
+is primitive and anti-invariant for \(F_n/K_n\). Quadratic descent
+therefore makes \(z_n\) of Corollary~\ref{cor:shapiro} primitive in
+the integral Selmer group for \(T\otimes\varepsilon_n\) over \(K_n\).
+The twist isomorphism in Proposition~\ref{prop:selmer} is integral
+because it comes from an isomorphism of elliptic curves.
+
+Global saturation persists on restriction to any finite extension
+\(J/L\) with solvable normal closure \(J'\) over \(\Q\), even if
+\(7\mid[J:L]\). Indeed \(W^{G_{J'}}=0\) by
+Lemma~\ref{lem:torsion-free}. Inflation--restriction then gives an
+injection from \(H^1(L,W)\) to \(H^1(J',W)\), hence also to
+\(H^1(J,W)\). The same cancellation argument applies over \(J\).
+This gives no assertion about residual localization after extension
+of local degree divisible by seven.
+
 \subsection{Questions}\label{subsec:questions}
 Three questions are left open.
 
@@ -489,7 +674,7 @@ again span a copy of \(U_n\); its nonvanishing cannot be detected at
 \emph{Other primes.} The value of the detector on \(B\) is nonzero also
 at \(653\)~\cite[Proposition~3.9]{RuddSelmer}. A tower analysed at
 another prime of good reduction needs its own return chain, markings and
-sibling counts; this paper treats only \(23\). Does such a tower reach
+sibling counts. Our return calculation uses only \(23\). Does such a tower reach
 depths that the tower at \(23\) does not?
 
 \emph{Complex Abel--Jacobi images.} Are the complex Abel--Jacobi images of

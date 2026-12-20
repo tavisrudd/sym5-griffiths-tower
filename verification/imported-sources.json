@@ -38,7 +38,7 @@
       }
     ],
     "pinpoint": "Theorem 3.2(1)–(3) (part (3) proved in §3.2, Steps 1–6, Lemmas 3.4–3.5, using the computer-assisted Lemma 3.3), Lemmas 2.1, 2.2, 3.7–3.8, Propositions 3.9 and 4.1(1), Tables 2–3, at p=23",
-    "used": "Only the nonvanishing of loc_23 cl(B): the geometric graph detector on B is the order-seven point (0,6). Corroboration recorded in the text: the raw rows satisfy the relation r1+3r2+3r3+3r4 = 0 of Lemma 3.8, and Lambda_23(cl A) = O; the agreement of the two markings is a consistency check from Lemma 2.1, not independent evidence."
+    "used": "Theorem thm:tower uses the nonvanishing of loc_23 cl(B). For thm:integral-orbits use the residual detector of pairrows. The geometric graph detector on B is the order-seven point (0,6). Corroboration recorded in the text: the raw rows satisfy the relation r1+3r2+3r3+3r4 = 0 of Lemma 3.8, and Lambda_23(cl A) = O; the agreement of the two markings is a consistency check from Lemma 2.1, not independent evidence."
   },
   "fano": {
     "citation": "AltmanKleiman",
@@ -149,8 +149,8 @@
     "conventions": [
       {
         "aspect": "Coefficients",
-        "matched": "Corollary cor:plane uses exactly that the Abel–Jacobi map is injective on QA + QB.",
-        "requirement": "Proposition 5.3 is stated for rational linear combinations modulo algebraic equivalence over Q-bar and C; its proof shows a cl(A) + b cl(B) ≠ 0 in H^1(L, V) for (a,b) ≠ 0."
+        "matched": "Their projected Abel–Jacobi classes lie in integral cohomology with coefficients in T_E. The two rows in pairrows prove independence over the 7-adic field.",
+        "requirement": "A and B are homologically trivial rationally defined cycles with denominators prime to seven."
       },
       {
         "aspect": "Framing",
@@ -158,8 +158,25 @@
         "requirement": "The lattice T = Sym^5 T_7(E)(-2) for the curve E = 176c2 itself."
       }
     ],
-    "pinpoint": "Definition 2.10, Proposition 2.11, Proposition 3.9, Corollary 3.10 and the proof of Proposition 5.3",
-    "used": "The second Fano cycle A over Q with Pi A = A, and the independence of the rational Abel–Jacobi classes of A and B in H^1(Q, V_E) shown in the proof of Proposition 5.3 (from Corollary 3.10, which uses the detector rows at 23, 97 and 653)."
+    "pinpoint": "Definition 2.10 and Proposition 2.11",
+    "used": "The second Fano cycle A over Q with Pi A = A."
+  },
+  "pairrows": {
+    "citation": "RuddSelmer",
+    "conventions": [
+      {
+        "aspect": "Coefficients",
+        "matched": "The projector denominators are units at seven. Inflation of the finite-field residual class is injective since inertia acts trivially.",
+        "requirement": "The detector factors through localization of the class with coefficients in T/7T at a good prime."
+      },
+      {
+        "aspect": "Normalization",
+        "matched": "The point (0,6) has logarithm one at 23. At 97 the point (60,2) has logarithm three to base (10,15). The two rows have determinant four modulo seven.",
+        "requirement": "Order the columns as A,B. Use the specified order-seven generators at 23 and 97."
+      }
+    ],
+    "pinpoint": "v0.6.0, Theorem 3.2 and Proposition 3.9, rows at 23 and 97",
+    "used": "The residual detector rows (0,1) and (3,0) on A,B. The independent computation here covers 23 only."
   },
   "seesaw": {
     "citation": "Mumford",
