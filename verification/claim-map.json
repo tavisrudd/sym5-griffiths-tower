@@ -258,6 +258,28 @@
     "statement_sha256": "61ec643678c4bc1abaac4791ca47e116ef4ad5ab21ec9d04d9eacf12ebec6b4f",
     "uses": []
   },
+  "prop:depth-three": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [
+      "crater",
+      "transport"
+    ],
+    "imports": [
+      "geometry",
+      "nos"
+    ],
+    "kind": "proposition",
+    "statement_sha256": "5a02ec862539774d798c6cfadd36b91050c15eaa561b0ef42e95c5050540c0cc",
+    "uses": [
+      "lem:moduli",
+      "lem:transitive",
+      "prop:twist-product",
+      "lem:crater",
+      "lem:sibling",
+      "lem:separation"
+    ]
+  },
   "prop:level": {
     "coverage": "absent",
     "declarations": [],

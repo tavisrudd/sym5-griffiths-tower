@@ -372,3 +372,114 @@ are unramified at \(\mathfrak P\). At depths \(n\equiv1\pmod3\) the
 siblings reduce to \(1\pm7i\), where the root model has trace \(-37\)
 over \(\F_{529}\), equal to that of \(E'\); then \(\eta\) takes the value
 \(1\) on both characters and gives no separation.
+
+\subsection{A projector at depth three}
+
+At the first positive depth in Theorem~\ref{thm:tower} a single
+Frobenius power separates one path from all the others. In the induced
+representation \(U_3\), each of the \(27\) paths indexes a coordinate
+line. For an orbit of length \(d\) under Frobenius, the \emph{return
+sign} is the scalar by which its \(d\)-th power acts on any one of
+these lines.
+
+\begin{proposition}\label{prop:depth-three}\coverage{absent}\uses{lem:moduli,lem:transitive,prop:twist-product,lem:crater,lem:sibling,lem:separation}\imports{geometry,nos}\evidence{crater,transport}
+The extension \(L_3/\Q\) is unramified at \(23\). For arithmetic
+Frobenius \(D\) at a prime above \(P_3\),
+\[
+ \det(1-XD\mid U_3)=(1-X)(1+X^2)(1+X^6)(1+X^{18}).
+\]
+The operator \((1+D^{18})/2\) projects onto the unique path fixed by
+\(D\). The image of \(N_3\) contains every even change of signs on
+the path coordinates.
+\end{proposition}
+
+\begin{proof}
+Choose a Frobenius lift \(D\) as in Lemma~\ref{lem:separation}.
+Its eigenvalues \(\lambda,\mu\) on \(T_3(E')\) are distinct modulo
+three. Choose the first eigenline to lift \(C_w\). In this eigenbasis
+the cyclic kernels of order \(81\) extending \(C_w\) are indexed by
+slopes in \(3\Z/81\Z\), on which \(D\) multiplies by \(\mu/\lambda\).
+Since \(\lambda+\mu=3\), the square of this ratio differs from one
+by an element of valuation one. Cubing raises the valuation of the
+difference by one at each step, by the binomial theorem. Thus zero
+is fixed, and the slopes of valuations \(3,2,1\) form single orbits
+of lengths \(2,6,18\), respectively. They first depart from the fixed
+path at steps \(3,2,1\), respectively, by reduction of the slopes.
+
+We compute the return signs on the two longer orbits from the last
+kernel. For a path with endpoint parameter \(t\), put
+\(u(t)=(t-5)(t+27)\). The two generators of \(\ker\phi_t\) on
+\(R_t\) have
+\[
+ x=3(t-5)(t+27),\qquad y^2=108^2(t-5)^3(t+27)
+\]
+by~\eqref{eq:root-model}. The transport isomorphism takes this line
+to the kernel of the dual of the final isogeny, by the quotient
+construction in Proposition~\ref{prop:twist-product}. At an even
+return time \(d\), \(D^d\) acts trivially on the kernel of that final
+isogeny. Indeed it preserves the cyclic group of order \(81\), and
+its scalar on the last quotient of order three equals its scalar
+on \(C_w\), which is one at even powers. The Weil pairing then gives
+the same conclusion for the dual kernel since \(23^d\equiv1\pmod3\).
+
+Inertia fixes the division field \(M_3\), hence also each dual kernel
+pointwise. Whenever \(u(t)\) is a unit at \(23\), adjoining its square
+root is unramified. The generator formula therefore shows that the
+transport character is unramified and its return sign for even \(d\)
+is the quadratic character of the residue of \(u(t)\) in
+\(\F_{23^d}\). Equivalently, take the quadratic character in
+\(\F_{23}\) of the product of \(u(t)\) over the orbit.
+
+All parameters are integral by the monic recurrence of
+Lemma~\ref{lem:moduli}, whose reduction is
+\[
+ g_t(X)=X^3-(t^3+13t^2+17t)X^2-(16t^2+t)X-3t.
+\]
+Thus we can take products over children by reduction, counting roots
+with multiplicity. The product of \(u\) over the children of \(t\)
+reduces to \(h(t)k(t)\), where
+\[
+ h(t)=g_t(5)=-2t^3+9t^2+4t+10,\qquad k(t)=g_t(-4)=7(t+3)^3.
+\]
+For the orbit of length six, the parents reduce to \(z=9+6i\)
+and its conjugate by Lemma~\ref{lem:crater}. Here \(i^2=-1\).
+We have \(h(z)=17+7i\), of norm \(16\), and \(z+3\) has norm
+\(19\). The product is \(16\cdot7^2\cdot19^3=10\) in \(\F_{23}\).
+
+For the orbit of length eighteen, the grandparents reduce to
+\(z=1+7i\) and its conjugate. Modulo \(g_z(t)\) write
+\(t^3=At^2+Bt+C\), where \((A,B,C)=(6+2i,-8+i,3-2i)\).
+Multiplication by \(h(t)\) in the basis \(1,t,t^2\) has matrix
+\[
+ \begin{pmatrix}
+ 4+4i&6-6i&-11-i\\
+ -3-2i&9+10i&4+7i\\
+ -3-4i&10-9i&-5-i
+ \end{pmatrix}
+\]
+of determinant \(6-6i\). The product of \(k(t)\) over these three
+parents is \([7(27+9A-3B+C)]^3=5-3i\). The product over the nine
+endpoints above \(z\) is therefore \(12-2i\), again of norm \(10\).
+Both products are nonzero, giving the required units, and
+\(10^{11}=-1\) in \(\F_{23}\), giving two negative signs.
+
+On the fixed path and the orbit of length two, unramifiedness and
+signs \(+1,-1\) follow from the trace comparison in
+Lemma~\ref{lem:separation}. The fixed endpoint reduces to \(9\),
+of trace \(3\), and the two siblings have trace \(37\) against
+\(-37\) over \(\F_{529}\). Thus all transport characters are
+unramified, as is their compositum with \(M_3\).
+
+A cycle of length \(d\) with return sign \(s\) contributes
+\(1-sX^d\) to the determinant. All three even lengths divide
+\(18\) with odd quotient, so \(D^{18}\) acts as \(+1\) on the fixed
+path and \(-1\) elsewhere. Its cube \(D^{54}\) has the same signs
+and belongs to \(N_3\) by Lemma~\ref{lem:separation}'s proof.
+Conjugating by transitivity places the single plus sign on any
+coordinate. Products of two such elements give every pair flip.
+\end{proof}
+
+The projector depends on the chosen prime. Its conjugates recover
+all coordinate lines, so every nonzero invariant subspace over
+\(\overline\Q\) contains one such line and hence all of them. This
+gives a direct proof of absolute irreducibility at depth three.
